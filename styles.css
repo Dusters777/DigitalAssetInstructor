@@ -560,12 +560,14 @@ main, .footer { position: relative; z-index: 1; }
 }
 .stage-hero { width: min(100%, 64vh); aspect-ratio: 1; }
 
-/* ---------- courses: sticky gold stage beside a column of cards ---------- */
+/* ---------- courses: a column of cards with the sticky gold stage on the right ---------- */
 .courses-scrolly {
     display: grid;
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
     gap: 0 clamp(28px, 4vw, 64px);
 }
+.courses-list { grid-column: 1; grid-row: 1; }
+.courses-stage { grid-column: 2; grid-row: 1; }
 .courses-stage {
     position: sticky;
     top: 0;
@@ -591,18 +593,30 @@ main, .footer { position: relative; z-index: 1; }
 .stage-caption.swap { opacity: 0; }
 
 .course-slot {
-    min-height: 82vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 6vh 0;
+    padding: 12vh 0;
 }
 .stage-inline { display: none; }
 
-.courses-list .course { flex-direction: row; margin-bottom: 0; }
-.courses-list .course-art { flex: 0 0 40%; }
-.courses-list .course-featured .course-art { flex: 0 0 46%; }
-.courses-list .course-featured .course-art img { object-fit: contain; }
+.courses-list .course { flex-direction: row; align-items: center; margin-bottom: 0; }
+/* the course pictures sit as framed thumbnails inside each card */
+.courses-list .course-art {
+    --cut: 12px;
+    flex: 0 0 20%;
+    align-self: center;
+    margin: 22px 0 22px 22px;
+    clip-path: var(--chamfer);
+}
+/* every course picture fills the same square frame; the tall posters are
+   trimmed top and bottom, and the tracker keeps its title at the top */
+.courses-list .course-art,
+.courses-list .course-featured .course-art { flex: 0 0 20%; aspect-ratio: 1 / 1; }
+.courses-list .course-art img,
+.courses-list .course-featured .course-art img { object-fit: cover; object-position: center; }
+.courses-list .course-art img[src^="IMG_2581"] { object-position: center top; }
 .courses-list .course-body { justify-content: center; padding: clamp(22px, 2.6vw, 36px); }
 .courses-list .course-featured .course-body { padding: clamp(24px, 3vw, 44px); }
 .courses-list .course-featured h3 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
@@ -644,10 +658,36 @@ main, .footer { position: relative; z-index: 1; }
     .stage-hero { width: min(80vw, 44vh); }
     .courses-scrolly { grid-template-columns: 1fr; }
     .courses-stage { display: none; }
-    .course-slot { min-height: 0; padding: 8px 0 36px; }
+    .course-slot { min-height: 0; padding: 16px 0 80px; }
     .stage-inline { display: block; width: min(52vw, 230px); aspect-ratio: 1; margin: 0 auto 4px; }
-    .courses-list .course { flex-direction: column; }
-    .courses-list .course-art, .courses-list .course-featured .course-art { flex: none; }
+    .courses-list .course { flex-direction: column; align-items: stretch; }
+    .courses-list .course-art, .courses-list .course-featured .course-art { flex: none; width: 50%; margin: 22px auto 0; aspect-ratio: 1 / 1; }
     .path-grid { grid-template-columns: 1fr; }
     .path-grid .steps li, .path-grid .steps li + li { padding: 22px 0; }
+}
+
+/* ---------- opening: the page arrives out of the Matrix code ----------
+   html.intro is set in <head>. The rain plays alone, then the nav and hero
+   zoom in from the code. The animations end fully visible even if the
+   class is never removed; main.js removes it to end the opening early. */
+@keyframes intro-arrive {
+    from { opacity: 0; transform: scale(0.72); filter: blur(14px); }
+    to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes intro-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.intro .nav,
+.intro .hero {
+    animation: intro-arrive 1.3s cubic-bezier(0.16, 0.84, 0.24, 1) 1.4s both;
+}
+.intro .nav { transform-origin: 50% 0; }
+.intro .hero { transform-origin: 50% 45%; }
+.intro .veil,
+.intro .skip,
+.intro .courses,
+.intro .path,
+.intro .footer {
+    animation: intro-fade 1s ease 1.7s both;
 }
