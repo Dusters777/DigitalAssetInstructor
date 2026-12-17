@@ -15,9 +15,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261217b">
     <script>
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('decode-pending');
+        (function () {
+            var root = document.documentElement;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            root.classList.add('decode-pending');
+            // opening shot: only the Matrix code, then the top of the page zooms in.
+            // Skipped for links to a section and for back/forward visits.
+            var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+            if (!location.hash && !(nav && nav.type === 'back_forward')) root.classList.add('intro');
+        })();
     </script>
 </head>
 <body>
@@ -197,8 +205,8 @@
         <p class="fine">Courses are for education only and are not legal, tax or financial advice.</p>
     </footer>
 
-    <script src="rain.js"></script>
-    <script src="metal.js"></script>
-    <script src="main.js"></script>
+    <script src="rain.js?v=20261217b"></script>
+    <script src="metal.js?v=20261217b"></script>
+    <script src="main.js?v=20261217b"></script>
 </body>
 </html>

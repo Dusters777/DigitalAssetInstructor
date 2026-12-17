@@ -253,15 +253,24 @@
       pointer.y = e.clientY / window.innerHeight * 2 - 1;
     }, { passive: true });
 
+    var openingShot = document.documentElement.classList.contains('intro');
     var scrollTravel = 0, drift = 0, last = performance.now(), start = last;
     function frame(now) {
       var dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       var t = (now - start) / 1000 + 40;
 
-      // intro: the camera eases in from deep inside the rain during the first seconds
-      var intro = Math.min(1, (now - start) / 2600);
-      var introPush = (1 - Math.pow(1 - intro, 3)) * 14;
+      // intro: the camera eases in from deep inside the rain during the first seconds.
+      // With the page's opening shot it rushes forward through the code instead,
+      // slowing down as the top of the page zooms in.
+      var introPush;
+      if (openingShot) {
+        var ip = Math.min(1, (now - start) / 3200);
+        introPush = -(1 - Math.pow(1 - ip, 3)) * 44;
+      } else {
+        var intro = Math.min(1, (now - start) / 2600);
+        introPush = (1 - Math.pow(1 - intro, 3)) * 14;
+      }
 
       drift += dt * 0.6;
       var targetScroll = window.scrollY * 0.018;

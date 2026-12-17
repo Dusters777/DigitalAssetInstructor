@@ -18,6 +18,8 @@
     'out vec4 o;',
     'uniform vec2 uRes,uCenter,uMouse,uRot;',
     'uniform float uR,uTime,uShape,uSplash,uWobble;',
+    'float ss(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}',
+    'float sq(float x){return x*x;}',
     'mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}',
     'float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}',
     'float sdRCyl(vec3 p,float r,float h,float rr){vec2 d=vec2(length(p.xz)-r+rr,abs(p.y)-h+rr);return min(max(d.x,d.y),0.)+length(max(d,0.))-rr;}',
@@ -77,27 +79,27 @@
     ' return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}',
     // studio environment: dark cyclorama, big top softbox, two strip lights, warm floor bounce
     'vec3 env(vec3 d){float y=d.y;float az=atan(d.x,-d.z);',
-    ' vec3 c=mix(vec3(.012,.02,.016),vec3(.11,.14,.12),smoothstep(-.1,.95,y));',
-    ' c+=vec3(.36,.3,.22)*smoothstep(-.12,-.75,y);',
-    ' c+=vec3(1.8,1.75,1.7)*exp(-pow((y+.02)/.035,2.))*smoothstep(.95,.2,abs(d.z));',
-    ' c+=vec3(.7)*exp(-pow((y-.42)/.02,2.))*smoothstep(.3,.6,abs(d.x));',
-    ' c+=vec3(5.)*smoothstep(.72,.8,y)*smoothstep(.62,.45,abs(d.x));',
-    ' c+=vec3(2.6,2.7,2.9)*smoothstep(.13,.05,abs(az-1.95))*smoothstep(.75,.45,abs(y-.05));',
-    ' c+=vec3(2.6,2.1,1.5)*smoothstep(.16,.07,abs(az+1.7))*smoothstep(.7,.4,abs(y-.1));',
-    ' c+=vec3(.9)*smoothstep(.55,.95,d.z)*smoothstep(.3,-.2,abs(d.x+.35))*smoothstep(-.1,.4,y);',
-    ' c+=vec3(1.6,1.5,1.4)*smoothstep(.07,.02,abs(az))*smoothstep(.4,.15,abs(y-.25));',
+    ' vec3 c=mix(vec3(.012,.02,.016),vec3(.11,.14,.12),ss(-.1,.95,y));',
+    ' c+=vec3(.36,.3,.22)*ss(-.12,-.75,y);',
+    ' c+=vec3(1.8,1.75,1.7)*exp(-sq((y+.02)/.035))*ss(.95,.2,abs(d.z));',
+    ' c+=vec3(.7)*exp(-sq((y-.42)/.02))*ss(.3,.6,abs(d.x));',
+    ' c+=vec3(5.)*ss(.72,.8,y)*ss(.62,.45,abs(d.x));',
+    ' c+=vec3(2.6,2.7,2.9)*ss(.13,.05,abs(az-1.95))*ss(.75,.45,abs(y-.05));',
+    ' c+=vec3(2.6,2.1,1.5)*ss(.16,.07,abs(az+1.7))*ss(.7,.4,abs(y-.1));',
+    ' c+=vec3(.9)*ss(.55,.95,d.z)*ss(.3,-.2,abs(d.x+.35))*ss(-.1,.4,y);',
+    ' c+=vec3(1.6,1.5,1.4)*ss(.07,.02,abs(az))*ss(.4,.15,abs(y-.25));',
     ' float k=az*9.;float cl=floor(k);float fx=fract(k)-.5;',
     ' float hh=fract(sin(cl*91.7)*43758.5);',
     ' float st=fract(y*1.1+uTime*(.22+.3*hh)+hh*7.);',
-    ' float rn=smoothstep(.2,.02,abs(fx))*pow(st,6.)*smoothstep(.95,.15,abs(y));',
+    ' float rn=ss(.2,.02,abs(fx))*sq(st*st*st)*ss(.95,.15,abs(y));',
     ' c+=vec3(.22,1.,.5)*rn*1.8;',
     ' return c;}',
     'vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}',
     'void main(){',
     ' vec2 uv=(gl_FragCoord.xy-uCenter)/uR;',
     ' vec3 ro=vec3(0.,0.,5.);vec3 rd=normalize(vec3(uv,0.)-ro);',
-    ' float sh=exp(-pow(uv.x/.95,2.)*2.4-pow((uv.y+1.18)/.11,2.))*.42;',
-    ' float ga=exp(-pow(uv.x/1.25,2.)*1.6-pow((uv.y+1.2)/.22,2.))*.16;',
+    ' float sh=exp(-sq(uv.x/.95)*2.4-sq((uv.y+1.18)/.11))*.42;',
+    ' float ga=exp(-sq(uv.x/1.25)*1.6-sq((uv.y+1.2)/.22))*.16;',
     ' vec4 outc=vec4(vec3(1.,.74,.34)*ga,ga+sh*(1.-ga));',
     ' float b=dot(ro,rd);float c=dot(ro,ro)-2.25;float h=b*b-c;',
     ' if(h<0.){o=outc;return;}',
@@ -234,7 +236,8 @@
       vel.x += ((target.x - cur.x) * k - vel.x * damp) * dt;
       vel.y += ((target.y - cur.y) * k - vel.y * damp) * dt;
       cur.x += vel.x * dt; cur.y += vel.y * dt;
-      intro = Math.min(1, intro + dt * 0.7);
+      if (root.classList.contains('intro')) { intro = 0; splash = 1; }
+      else intro = Math.min(1, intro + dt * 0.7);
       var e = 1 - Math.pow(1 - intro, 3);
       var over = 1 + Math.sin(intro * Math.PI) * 0.08;
       cur.r += (target.r * e * over - cur.r) * Math.min(1, dt * 9);

@@ -89,18 +89,45 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  var root = document.documentElement;
+  var opening = root.classList.contains('intro');
+
   if (!reduceMotion) {
-    // measure the headline only once its typeface has arrived
-    var decoded = false;
-    var run = function () { if (!decoded) { decoded = true; decode(); } };
+    // measure the headline only once its typeface has arrived, and during the
+    // opening wait until the top of the page has zoomed in
+    var decoded = false, fontsReady = false, holdForOpening = opening;
+    var run = function () {
+      if (!decoded && fontsReady && !holdForOpening) { decoded = true; decode(); }
+    };
+    var fontsDone = function () { fontsReady = true; run(); };
     if (document.fonts && document.fonts.load) {
-      document.fonts.load('700 1em "Chakra Petch"').then(run, run);
-      setTimeout(run, 900);
+      document.fonts.load('700 1em "Chakra Petch"').then(fontsDone, fontsDone);
+      setTimeout(fontsDone, 900);
     } else {
-      run();
+      fontsDone();
+    }
+
+    if (opening) {
+      var released = false;
+      var endOpening = function () {
+        if (released) return;
+        released = true;
+        holdForOpening = false;
+        root.classList.remove('intro');   // the gold appears once this class is gone
+        run();
+        ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) {
+          window.removeEventListener(ev, endOpening);
+        });
+      };
+      setTimeout(function () { holdForOpening = false; run(); }, 2450);
+      setTimeout(endOpening, 3100);
+      // a click, key, scroll or tap skips straight to the page
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) {
+        window.addEventListener(ev, endOpening, { passive: true });
+      });
     }
     tilt();
   }
   // never leave the headline hidden
-  setTimeout(function () { document.documentElement.classList.remove('decode-pending'); }, 1200);
+  setTimeout(function () { root.classList.remove('decode-pending'); }, opening ? 3600 : 1200);
 })();
