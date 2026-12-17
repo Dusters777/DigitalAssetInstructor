@@ -23,6 +23,7 @@
 <body>
     <canvas id="matrix-bg" aria-hidden="true"></canvas>
     <div class="veil" aria-hidden="true"></div>
+    <canvas id="metal" aria-hidden="true"></canvas>
 
     <a class="skip" href="#courses">Skip to courses</a>
 
@@ -42,6 +43,8 @@
     </header>
 
     <main id="top">
+
+    <main id="top">
         <section class="hero">
             <div class="hero-copy">
                 <h1 class="decode" aria-label="Digital Asset Instructor">
@@ -55,14 +58,9 @@
                     <a class="btn btn-ghost outline-cut" href="https://digitassetinstructor.gumroad.com/l/yfogwq" target="_blank" rel="noopener">New: Investment Fundamentals</a>
                 </div>
             </div>
-
-            <figure class="hero-holo tilt" data-tilt="9">
-                <div class="holo-frame">
-                    <img src="img_2039.jpg" alt="An instructor wearing a glowing visor, surrounded by floating screens of market data" width="1179" height="869" fetchpriority="high">
-                    <div class="holo-scan" aria-hidden="true"></div>
-                    <div class="holo-sweep" aria-hidden="true"></div>
-                </div>
-            </figure>
+            <div class="hero-gold">
+                <div class="stage stage-hero" data-stage="0" aria-hidden="true"></div>
+            </div>
         </section>
 
         <section class="courses" id="courses" aria-labelledby="courses-title">
@@ -71,67 +69,89 @@
                 <p>Each one opens on Gumroad, where you can see the full details and buy.</p>
             </div>
 
-            <article class="course course-featured tilt" data-tilt="3">
-                <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/yfogwq" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('investment-fundamentals.png')">
-                    <img src="investment-fundamentals.png" alt="" width="600" height="600" loading="lazy">
-                </a>
-                <div class="course-body">
-                    <span class="tag">New course</span>
-                    <h3>Investment Fundamentals</h3>
-                    <p class="course-sub">The complete beginner's course</p>
-                    <p>How money really grows, explained in plain English. Stocks, bonds, funds, ETFs, REITs and more, plus compound growth, diversification and saving for retirement.</p>
-                    <a class="btn btn-gold" href="https://digitassetinstructor.gumroad.com/l/yfogwq" target="_blank" rel="noopener">Learn more on Gumroad</a>
+            <div class="courses-scrolly">
+                <div class="courses-stage" aria-hidden="true">
+                    <div class="stage stage-sticky" data-stage="courses"></div>
+                    <p class="stage-caption"><span id="stage-name">Investment Fundamentals</span></p>
                 </div>
-            </article>
 
-            <div class="course-grid">
-                <article class="course tilt" data-tilt="7">
-                    <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/ftkzr" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('extremewlogo.jpg')">
-                        <img src="extremewlogo.jpg" alt="" width="720" height="1280" loading="lazy">
-                    </a>
-                    <div class="course-body">
-                        <h3>Extreme Wealth</h3>
-                        <p class="course-sub">Where to start?</p>
-                        <p>Steps to consider on an extreme wealth journey, and what wealthy people do with their money, from a financial industry insider. Geared toward Christians.</p>
-                        <a class="btn btn-line outline-cut" href="https://digitassetinstructor.gumroad.com/l/ftkzr" target="_blank" rel="noopener">Learn more</a>
+                <div class="courses-list">
+                    <div class="course-slot" data-shape="1" data-name="Investment Fundamentals">
+                        <div class="stage stage-inline" data-stage="1" aria-hidden="true"></div>
+                        <article class="course course-featured tilt" data-tilt="3">
+                            <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/yfogwq" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('investment-fundamentals.png')">
+                                <img src="investment-fundamentals.png" alt="" width="600" height="600" loading="lazy">
+                            </a>
+                            <div class="course-body">
+                                <span class="tag">New course</span>
+                                <h3>Investment Fundamentals</h3>
+                                <p class="course-sub">The complete beginner's course</p>
+                                <p>How money really grows, explained in plain English. Stocks, bonds, funds, ETFs, REITs and more, plus compound growth, diversification and saving for retirement.</p>
+                                <a class="btn btn-gold" href="https://digitassetinstructor.gumroad.com/l/yfogwq" target="_blank" rel="noopener">Learn more on Gumroad</a>
+                            </div>
+                        </article>
                     </div>
-                </article>
 
-                <article class="course tilt" data-tilt="7">
-                    <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/nemmms" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('img_1920.jpeg')">
-                        <img src="img_1920.jpeg" alt="" width="424" height="640" loading="lazy">
-                    </a>
-                    <div class="course-body">
-                        <h3>Learn Crypto in Only Hours</h3>
-                        <p class="course-sub">Crypto 101 course and tracker</p>
-                        <p>What blockchain is, why people invest, security basics, exchanges, hot and cold wallets, and market strategy. Comes with the Excel crypto tracker.</p>
-                        <a class="btn btn-line outline-cut" href="https://digitassetinstructor.gumroad.com/l/nemmms" target="_blank" rel="noopener">Learn more</a>
+                    <div class="course-slot" data-shape="2" data-name="Extreme Wealth">
+                        <div class="stage stage-inline" data-stage="2" aria-hidden="true"></div>
+                        <article class="course tilt" data-tilt="3">
+                            <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/ftkzr" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('extremewlogo.jpg')">
+                                <img src="extremewlogo.jpg" alt="" width="720" height="1280" loading="lazy">
+                            </a>
+                            <div class="course-body">
+                                <h3>Extreme Wealth</h3>
+                                <p class="course-sub">Where to start?</p>
+                                <p>Steps to consider on an extreme wealth journey, and what wealthy people do with their money, from a financial industry insider. Geared toward Christians.</p>
+                                <a class="btn btn-line outline-cut" href="https://digitassetinstructor.gumroad.com/l/ftkzr" target="_blank" rel="noopener">Learn more</a>
+                            </div>
+                        </article>
                     </div>
-                </article>
 
-                <article class="course tilt" data-tilt="7">
-                    <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/gyygwn" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('IMG_2581.png')">
-                        <img src="IMG_2581.png" alt="" width="1154" height="1456" loading="lazy">
-                    </a>
-                    <div class="course-body">
-                        <h3>Crypto Portfolio Tracker</h3>
-                        <p class="course-sub">Excel spreadsheet</p>
-                        <p>Enter your trades and it works out your total profit or loss, plus your short-term and long-term capital gains or losses.</p>
-                        <a class="btn btn-line outline-cut" href="https://digitassetinstructor.gumroad.com/l/gyygwn" target="_blank" rel="noopener">Learn more</a>
+                    <div class="course-slot" data-shape="3" data-name="Learn Crypto in Only Hours">
+                        <div class="stage stage-inline" data-stage="3" aria-hidden="true"></div>
+                        <article class="course tilt" data-tilt="3">
+                            <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/nemmms" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('img_1920.jpeg')">
+                                <img src="img_1920.jpeg" alt="" width="424" height="640" loading="lazy">
+                            </a>
+                            <div class="course-body">
+                                <h3>Learn Crypto in Only Hours</h3>
+                                <p class="course-sub">Crypto 101 course and tracker</p>
+                                <p>What blockchain is, why people invest, security basics, exchanges, hot and cold wallets, and market strategy. Comes with the Excel crypto tracker.</p>
+                                <a class="btn btn-line outline-cut" href="https://digitassetinstructor.gumroad.com/l/nemmms" target="_blank" rel="noopener">Learn more</a>
+                            </div>
+                        </article>
                     </div>
-                </article>
 
-                <article class="course tilt" data-tilt="7">
-                    <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/idamh" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('IMG_2116.jpeg')">
-                        <img src="IMG_2116.jpeg" alt="" width="1179" height="1451" loading="lazy">
-                    </a>
-                    <div class="course-body">
-                        <h3>Ultimate Bundle</h3>
-                        <p class="course-sub">2 courses and a free tracker</p>
-                        <p>Extreme Wealth and Learn Crypto in Only Hours together, with the Excel crypto tracker included free.</p>
-                        <a class="btn btn-line outline-cut" href="https://digitassetinstructor.gumroad.com/l/idamh" target="_blank" rel="noopener">Learn more</a>
+                    <div class="course-slot" data-shape="4" data-name="Crypto Portfolio Tracker">
+                        <div class="stage stage-inline" data-stage="4" aria-hidden="true"></div>
+                        <article class="course tilt" data-tilt="3">
+                            <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/gyygwn" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('IMG_2581.png')">
+                                <img src="IMG_2581.png" alt="" width="1154" height="1456" loading="lazy">
+                            </a>
+                            <div class="course-body">
+                                <h3>Crypto Portfolio Tracker</h3>
+                                <p class="course-sub">Excel spreadsheet</p>
+                                <p>Enter your trades and it works out your total profit or loss, plus your short-term and long-term capital gains or losses.</p>
+                                <a class="btn btn-line outline-cut" href="https://digitassetinstructor.gumroad.com/l/gyygwn" target="_blank" rel="noopener">Learn more</a>
+                            </div>
+                        </article>
                     </div>
-                </article>
+
+                    <div class="course-slot" data-shape="5" data-name="Ultimate Bundle">
+                        <div class="stage stage-inline" data-stage="5" aria-hidden="true"></div>
+                        <article class="course tilt" data-tilt="3">
+                            <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/idamh" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('IMG_2116.jpeg')">
+                                <img src="IMG_2116.jpeg" alt="" width="1179" height="1451" loading="lazy">
+                            </a>
+                            <div class="course-body">
+                                <h3>Ultimate Bundle</h3>
+                                <p class="course-sub">2 courses and a free tracker</p>
+                                <p>Extreme Wealth and Learn Crypto in Only Hours together, with the Excel crypto tracker included free.</p>
+                                <a class="btn btn-line outline-cut" href="https://digitassetinstructor.gumroad.com/l/idamh" target="_blank" rel="noopener">Learn more</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -140,26 +160,35 @@
                 <h2 id="path-title">Where to begin</h2>
                 <p>New to all of this? Take the courses in this order.</p>
             </div>
-            <ol class="steps">
-                <li>
-                    <span class="step-n" aria-hidden="true">1</span>
-                    <h3>Learn how investing works</h3>
-                    <p>Build the foundation: what stocks, bonds, funds and ETFs are, and why time and compounding matter.</p>
-                    <a href="https://digitassetinstructor.gumroad.com/l/yfogwq" target="_blank" rel="noopener">Investment Fundamentals</a>
-                </li>
-                <li>
-                    <span class="step-n" aria-hidden="true">2</span>
-                    <h3>Add crypto with confidence</h3>
-                    <p>Understand blockchain, buy on exchanges, keep coins safe in wallets, and track every gain and loss.</p>
-                    <a href="https://digitassetinstructor.gumroad.com/l/nemmms" target="_blank" rel="noopener">Learn Crypto in Only Hours</a>
-                </li>
-                <li>
-                    <span class="step-n" aria-hidden="true">3</span>
-                    <h3>Plan for serious wealth</h3>
-                    <p>See the first actions to take and where the wealthy put their money, from stocks and real estate to businesses and trusts.</p>
-                    <a href="https://digitassetinstructor.gumroad.com/l/ftkzr" target="_blank" rel="noopener">Extreme Wealth</a>
-                </li>
-            </ol>
+            <div class="path-grid">
+                <figure class="hero-holo tilt" data-tilt="7">
+                    <div class="holo-frame">
+                        <img src="img_2039.jpg" alt="An instructor wearing a glowing visor, surrounded by floating screens of market data" width="1179" height="869" loading="lazy">
+                        <div class="holo-scan" aria-hidden="true"></div>
+                        <div class="holo-sweep" aria-hidden="true"></div>
+                    </div>
+                </figure>
+                <ol class="steps">
+                    <li>
+                        <span class="step-n" aria-hidden="true">1</span>
+                        <h3>Learn how investing works</h3>
+                        <p>Build the foundation: what stocks, bonds, funds and ETFs are, and why time and compounding matter.</p>
+                        <a href="https://digitassetinstructor.gumroad.com/l/yfogwq" target="_blank" rel="noopener">Investment Fundamentals</a>
+                    </li>
+                    <li>
+                        <span class="step-n" aria-hidden="true">2</span>
+                        <h3>Add crypto with confidence</h3>
+                        <p>Understand blockchain, buy on exchanges, keep coins safe in wallets, and track every gain and loss.</p>
+                        <a href="https://digitassetinstructor.gumroad.com/l/nemmms" target="_blank" rel="noopener">Learn Crypto in Only Hours</a>
+                    </li>
+                    <li>
+                        <span class="step-n" aria-hidden="true">3</span>
+                        <h3>Plan for serious wealth</h3>
+                        <p>See the first actions to take and where the wealthy put their money, from stocks and real estate to businesses and trusts.</p>
+                        <a href="https://digitassetinstructor.gumroad.com/l/ftkzr" target="_blank" rel="noopener">Extreme Wealth</a>
+                    </li>
+                </ol>
+            </div>
         </section>
     </main>
 
@@ -169,6 +198,7 @@
     </footer>
 
     <script src="rain.js"></script>
+    <script src="metal.js"></script>
     <script src="main.js"></script>
 </body>
 </html>

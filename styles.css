@@ -536,3 +536,118 @@ main, .footer { position: relative; z-index: 1; }
     html { scroll-behavior: auto; }
     .tilt, .course-art img { transition: none; transform: none; }
 }
+
+/* =========================================================
+   Liquid gold
+   A 3D gold form (metal.js) floats in the hero, then flies to a
+   sticky stage beside the courses and reshapes for each one.
+   ========================================================= */
+#metal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+}
+
+.hero-gold {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.stage-hero { width: min(100%, 64vh); aspect-ratio: 1; }
+
+/* ---------- courses: sticky gold stage beside a column of cards ---------- */
+.courses-scrolly {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: 0 clamp(28px, 4vw, 64px);
+}
+.courses-stage {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.stage-sticky { width: min(100%, 60vh); aspect-ratio: 1; }
+.stage-caption {
+    margin-top: 4px;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    color: var(--gold);
+    text-shadow: 0 1px 12px rgba(0, 3, 2, 0.95);
+    transition: opacity 0.3s;
+}
+.stage-caption.swap { opacity: 0; }
+
+.course-slot {
+    min-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 0;
+}
+.stage-inline { display: none; }
+
+.courses-list .course { flex-direction: row; margin-bottom: 0; }
+.courses-list .course-art { flex: 0 0 40%; }
+.courses-list .course-featured .course-art { flex: 0 0 46%; }
+.courses-list .course-featured .course-art img { object-fit: contain; }
+.courses-list .course-body { justify-content: center; padding: clamp(22px, 2.6vw, 36px); }
+.courses-list .course-featured .course-body { padding: clamp(24px, 3vw, 44px); }
+.courses-list .course-featured h3 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
+.courses-list .course-body h3 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
+.courses-list .course-body .btn { margin-top: 10px; }
+
+/* ---------- where to begin: hologram beside the steps ---------- */
+.path-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+}
+.path-grid .steps { grid-template-columns: 1fr; }
+.path-grid .steps li {
+    display: grid;
+    grid-template-columns: 4.4rem minmax(0, 1fr);
+    column-gap: 20px;
+    padding: 22px 0;
+}
+.path-grid .steps li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--rain-dim); }
+.path-grid .steps li:first-child { padding-top: 0; }
+.path-grid .step-n { grid-row: 1 / span 3; font-size: 3.6rem; margin: 0; }
+.path-grid .steps a { justify-self: start; }
+
+/* no WebGL2: a still gold disc stands in for the liquid metal */
+.no-metal .stage-hero, .no-metal .stage-sticky {
+    width: min(70%, 44vh);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 34% 28%, #fff4d2 0 6%, rgba(255, 244, 210, 0) 30%),
+        radial-gradient(circle at 50% 55%, #f2cf85 0%, #b8873a 45%, #6e4a12 75%, #2a1a04 100%);
+    box-shadow: 0 0 60px rgba(232, 193, 112, 0.25);
+}
+.no-metal .stage-inline { display: none; }
+
+@media (max-width: 860px) {
+    .hero-gold { order: -1; }
+    .stage-hero { width: min(80vw, 44vh); }
+    .courses-scrolly { grid-template-columns: 1fr; }
+    .courses-stage { display: none; }
+    .course-slot { min-height: 0; padding: 8px 0 36px; }
+    .stage-inline { display: block; width: min(52vw, 230px); aspect-ratio: 1; margin: 0 auto 4px; }
+    .courses-list .course { flex-direction: column; }
+    .courses-list .course-art, .courses-list .course-featured .course-art { flex: none; }
+    .path-grid { grid-template-columns: 1fr; }
+    .path-grid .steps li, .path-grid .steps li + li { padding: 22px 0; }
+}
