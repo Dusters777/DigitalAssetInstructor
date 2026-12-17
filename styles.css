@@ -557,22 +557,8 @@ main, .footer { position: relative; z-index: 1; }
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
 }
 .stage-hero { width: min(100%, 64vh); aspect-ratio: 1; }
-.gold-hint {
-    font-family: var(--display);
-    font-weight: 500;
-    font-size: 0.92rem;
-    color: var(--muted);
-    text-align: center;
-    text-shadow: 0 1px 12px rgba(0, 3, 2, 0.95);
-}
-.hint-touch { display: none; }
-@media (hover: none) {
-    .hint-mouse { display: none; }
-    .hint-touch { display: inline; }
-}
 
 /* ---------- courses: sticky gold stage beside a column of cards ---------- */
 .courses-scrolly {
@@ -651,7 +637,7 @@ main, .footer { position: relative; z-index: 1; }
         radial-gradient(circle at 50% 55%, #f2cf85 0%, #b8873a 45%, #6e4a12 75%, #2a1a04 100%);
     box-shadow: 0 0 60px rgba(232, 193, 112, 0.25);
 }
-.no-metal .gold-hint, .no-metal .stage-inline { display: none; }
+.no-metal .stage-inline { display: none; }
 
 @media (max-width: 860px) {
     .hero-gold { order: -1; }
