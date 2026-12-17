@@ -3,240 +3,172 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Asset Instructor</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Courier New', monospace;
-            background-color: #000;
-            color: #0f0;
-            overflow-x: hidden;
-        }
-
-        #matrix-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .content {
-            position: relative;
-            z-index: 1;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        header h1 {
-            text-align: center;
-            font-size: 3rem;
-            color: #0f0;
-            text-shadow: 0 0 10px #0f0;
-            margin-bottom: 40px;
-        }
-
-        .hero-image {
-            width: 100%;
-            max-height: 400px;
-            background: rgba(0, 255, 0, 0.1);
-            border: 2px solid #0f0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 60px;
-            overflow: hidden;
-        }
-
-        .hero-image img {
-            width: 100%;
-            height: auto;
-            object-fit: cover;
-        }
-
-        .placeholder-text {
-            color: #0f0;
-            font-size: 1.5rem;
-            opacity: 0.5;
-        }
-
-        .products {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-            margin-bottom: 60px;
-        }
-
-        .product-card {
-            background: rgba(0, 20, 0, 0.8);
-            border: 2px solid #0f0;
-            padding: 20px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0 20px #0f0;
-        }
-
-        .product-image {
-            width: 100%;
-            height: 250px;
-            background: rgba(0, 255, 0, 0.05);
-            border: 1px solid #0f0;
-            margin-bottom: 20px;
-            cursor: pointer;
-            overflow: hidden;
-        }
-
-        .product-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .learn-more-btn {
-            background: #0f0;
-            color: #000;
-            border: none;
-            padding: 12px 30px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            text-transform: uppercase;
-            font-family: 'Courier New', monospace;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .learn-more-btn:hover {
-            background: #000;
-            color: #0f0;
-            box-shadow: 0 0 15px #0f0;
-            border: 2px solid #0f0;
-        }
-
-        footer {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            padding: 30px 20px;
-            color: #0f0;
-            border-top: 2px solid #0f0;
-            margin-top: 60px;
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 2rem;
-            }
-            
-            .products {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <title>Digital Asset Instructor | Courses on investing, crypto and wealth</title>
+    <meta name="description" content="Digital Asset Instructor courses: Investment Fundamentals, Learn Crypto in Only Hours, the Crypto Portfolio Tracker, Extreme Wealth and the Ultimate Bundle.">
+    <meta name="theme-color" content="#000302">
+    <meta property="og:title" content="Digital Asset Instructor">
+    <meta property="og:description" content="Courses on investing, crypto and building wealth, in plain English.">
+    <meta property="og:image" content="https://dai-usa.com/img_2039.jpg">
+    <meta property="og:url" content="https://dai-usa.com/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('decode-pending');
+    </script>
 </head>
 <body>
-    <canvas id="matrix-bg"></canvas>
+    <canvas id="matrix-bg" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
 
-    <div class="content">
-        <header>
-            <h1>Digital Asset Instructor</h1>
-        </header>
+    <a class="skip" href="#courses">Skip to courses</a>
 
-        <div class="hero-image">
-            <img src="img_2039.jpg" alt="Hero Image" width="100%" style="object-fit: cover; object-position: top">
-        </div>
+    <header class="nav">
+        <a class="brand" href="#top" aria-label="Digital Asset Instructor, back to top">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M8 2h24l6 6v24l-6 6H8l-6-6V8z" fill="none" stroke="currentColor" stroke-width="2"/>
+                <text x="20" y="25" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="13" fill="currentColor">DAI</text>
+            </svg>
+            <span>Digital Asset Instructor</span>
+        </a>
+        <nav class="nav-links" aria-label="Main">
+            <a href="#courses">Courses</a>
+            <a href="#path">Where to begin</a>
+            <a class="nav-shop outline-cut" href="https://digitassetinstructor.gumroad.com" target="_blank" rel="noopener">Shop on Gumroad</a>
+        </nav>
+    </header>
 
-        <div class="products">
-            <div class="product-card">
-                <div class="product-image" onclick="window.open('https://digitassetinstructor.gumroad.com/l/ftkzr', '_blank')">
-                    <img src="extremewlogo.jpg" alt="Product 1" width="100%">
+    <main id="top">
+        <section class="hero">
+            <div class="hero-copy">
+                <h1 class="decode" aria-label="Digital Asset Instructor">
+                    <span class="line" data-text="Digital" aria-hidden="true">Digital</span>
+                    <span class="line" data-text="Asset" aria-hidden="true">Asset</span>
+                    <span class="line" data-text="Instructor" aria-hidden="true">Instructor</span>
+                </h1>
+                <p class="lede">Courses on investing, crypto and building wealth, in plain English. Start from zero, or go straight to what the wealthy do with their money.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-gold" href="#courses">Browse courses</a>
+                    <a class="btn btn-ghost outline-cut" href="https://digitassetinstructor.gumroad.com/l/yfogwq" target="_blank" rel="noopener">New: Investment Fundamentals</a>
                 </div>
-                <a href="https://digitassetinstructor.gumroad.com/l/ftkzr" target="_blank" class="learn-more-btn">Learn More</a>
             </div>
 
-            <div class="product-card">
-                <div class="product-image" onclick="window.open('https://digitassetinstructor.gumroad.com/l/nemmms', '_blank')">
-                    <img src="img_1920.jpeg" alt="Product 2" width="100%">
+            <figure class="hero-holo tilt" data-tilt="9">
+                <div class="holo-frame">
+                    <img src="img_2039.jpg" alt="An instructor wearing a glowing visor, surrounded by floating screens of market data" width="1179" height="869" fetchpriority="high">
+                    <div class="holo-scan" aria-hidden="true"></div>
+                    <div class="holo-sweep" aria-hidden="true"></div>
                 </div>
-                <a href="https://digitassetinstructor.gumroad.com/l/nemmms" target="_blank" class="learn-more-btn">Learn More</a>
+            </figure>
+        </section>
+
+        <section class="courses" id="courses" aria-labelledby="courses-title">
+            <div class="section-head">
+                <h2 id="courses-title">Courses</h2>
+                <p>Each one opens on Gumroad, where you can see the full details and buy.</p>
             </div>
 
-            <div class="product-card">
-                <div class="product-image" onclick="window.open('https://digitassetinstructor.gumroad.com/l/gyygwn', '_blank')">
-                    <img src="IMG_2581.png" alt="Product 3" width="100%">
+            <article class="course course-featured tilt" data-tilt="3">
+                <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/yfogwq" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('investment-fundamentals.png')">
+                    <img src="investment-fundamentals.png" alt="" width="600" height="600" loading="lazy">
+                </a>
+                <div class="course-body">
+                    <span class="tag">New course</span>
+                    <h3>Investment Fundamentals</h3>
+                    <p class="course-sub">The complete beginner's course</p>
+                    <p>How money really grows, explained in plain English. Stocks, bonds, funds, ETFs, REITs and more, plus compound growth, diversification and saving for retirement.</p>
+                    <a class="btn btn-gold" href="https://digitassetinstructor.gumroad.com/l/yfogwq" target="_blank" rel="noopener">Learn more on Gumroad</a>
                 </div>
-                <a href="https://digitassetinstructor.gumroad.com/l/gyygwn" target="_blank" class="learn-more-btn">Learn More</a>
-            </div>
+            </article>
 
-            <div class="product-card">
-                <div class="product-image" onclick="window.open('https://digitassetinstructor.gumroad.com/l/idamh', '_blank')">
-                    <img src="IMG_2116.jpeg" alt="Product 4" width="100%">
-                </div>
-                <a href="https://digitassetinstructor.gumroad.com/l/idamh" target="_blank" class="learn-more-btn">Learn More</a>
-            </div>
-        </div>
-    </div>
+            <div class="course-grid">
+                <article class="course tilt" data-tilt="7">
+                    <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/ftkzr" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('extremewlogo.jpg')">
+                        <img src="extremewlogo.jpg" alt="" width="720" height="1280" loading="lazy">
+                    </a>
+                    <div class="course-body">
+                        <h3>Extreme Wealth</h3>
+                        <p class="course-sub">Where to start?</p>
+                        <p>Steps to consider on an extreme wealth journey, and what wealthy people do with their money, from a financial industry insider. Geared toward Christians.</p>
+                        <a class="btn btn-line outline-cut" href="https://digitassetinstructor.gumroad.com/l/ftkzr" target="_blank" rel="noopener">Learn more</a>
+                    </div>
+                </article>
 
-    <footer>
-        © 2026 Digital Asset Instructor, All Rights Reserved.
+                <article class="course tilt" data-tilt="7">
+                    <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/nemmms" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('img_1920.jpeg')">
+                        <img src="img_1920.jpeg" alt="" width="424" height="640" loading="lazy">
+                    </a>
+                    <div class="course-body">
+                        <h3>Learn Crypto in Only Hours</h3>
+                        <p class="course-sub">Crypto 101 course and tracker</p>
+                        <p>What blockchain is, why people invest, security basics, exchanges, hot and cold wallets, and market strategy. Comes with the Excel crypto tracker.</p>
+                        <a class="btn btn-line outline-cut" href="https://digitassetinstructor.gumroad.com/l/nemmms" target="_blank" rel="noopener">Learn more</a>
+                    </div>
+                </article>
+
+                <article class="course tilt" data-tilt="7">
+                    <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/gyygwn" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('IMG_2581.png')">
+                        <img src="IMG_2581.png" alt="" width="1154" height="1456" loading="lazy">
+                    </a>
+                    <div class="course-body">
+                        <h3>Crypto Portfolio Tracker</h3>
+                        <p class="course-sub">Excel spreadsheet</p>
+                        <p>Enter your trades and it works out your total profit or loss, plus your short-term and long-term capital gains or losses.</p>
+                        <a class="btn btn-line outline-cut" href="https://digitassetinstructor.gumroad.com/l/gyygwn" target="_blank" rel="noopener">Learn more</a>
+                    </div>
+                </article>
+
+                <article class="course tilt" data-tilt="7">
+                    <a class="course-art" href="https://digitassetinstructor.gumroad.com/l/idamh" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--art: url('IMG_2116.jpeg')">
+                        <img src="IMG_2116.jpeg" alt="" width="1179" height="1451" loading="lazy">
+                    </a>
+                    <div class="course-body">
+                        <h3>Ultimate Bundle</h3>
+                        <p class="course-sub">2 courses and a free tracker</p>
+                        <p>Extreme Wealth and Learn Crypto in Only Hours together, with the Excel crypto tracker included free.</p>
+                        <a class="btn btn-line outline-cut" href="https://digitassetinstructor.gumroad.com/l/idamh" target="_blank" rel="noopener">Learn more</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="path" id="path" aria-labelledby="path-title">
+            <div class="section-head">
+                <h2 id="path-title">Where to begin</h2>
+                <p>New to all of this? Take the courses in this order.</p>
+            </div>
+            <ol class="steps">
+                <li>
+                    <span class="step-n" aria-hidden="true">1</span>
+                    <h3>Learn how investing works</h3>
+                    <p>Build the foundation: what stocks, bonds, funds and ETFs are, and why time and compounding matter.</p>
+                    <a href="https://digitassetinstructor.gumroad.com/l/yfogwq" target="_blank" rel="noopener">Investment Fundamentals</a>
+                </li>
+                <li>
+                    <span class="step-n" aria-hidden="true">2</span>
+                    <h3>Add crypto with confidence</h3>
+                    <p>Understand blockchain, buy on exchanges, keep coins safe in wallets, and track every gain and loss.</p>
+                    <a href="https://digitassetinstructor.gumroad.com/l/nemmms" target="_blank" rel="noopener">Learn Crypto in Only Hours</a>
+                </li>
+                <li>
+                    <span class="step-n" aria-hidden="true">3</span>
+                    <h3>Plan for serious wealth</h3>
+                    <p>See the first actions to take and where the wealthy put their money, from stocks and real estate to businesses and trusts.</p>
+                    <a href="https://digitassetinstructor.gumroad.com/l/ftkzr" target="_blank" rel="noopener">Extreme Wealth</a>
+                </li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Digital Asset Instructor, All Rights Reserved.</p>
+        <p class="fine">Courses are for education only and are not legal, tax or financial advice.</p>
     </footer>
 
-    <script>
-        const canvas = document.getElementById('matrix-bg');
-        const ctx = canvas.getContext('2d');
-
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        const chars = 'アィイウェエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        const charArray = chars.split('');
-        const fontSize = 14;
-        const columns = canvas.width / fontSize;
-        const drops = [];
-
-        for (let i = 0; i < columns; i++) {
-            drops[i] = Math.random() * -100;
-        }
-
-        function drawMatrix() {
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = '#0f0';
-            ctx.font = fontSize + 'px monospace';
-
-            for (let i = 0; i < drops.length; i++) {
-                const text = charArray[Math.floor(Math.random() * charArray.length)];
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
-                drops[i]++;
-            }
-        }
-
-        setInterval(drawMatrix, 35);
-
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        });             
-
-    </script>
+    <script src="rain.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>
