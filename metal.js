@@ -35,8 +35,6 @@
     ' for(int i=0;i<5;i++){float fi=float(i);',
     '  vec3 q=p-vec3(.06*sin(fi*2.3),fi*.19-.38,.06*cos(fi*1.7));',
     '  float c=sdRCyl(q,.7,.07,.028);',
-    '  float a=atan(q.z,q.x);',
-    '  c+=.0008*sin(a*90.)*smoothstep(.66,.7,length(q.xz));',
     '  d=min(d,c);}',
     ' return d;}',
     // 2: a gold bar
